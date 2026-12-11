@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import CtaBanner from './CtaBanner.astro';
+import { t, type Lang } from '../i18n/content';
+import { about, home } from '../i18n/pages';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = t(lang);
+const a = about[lang];
+const cta = home[lang].cta;
+---
+<BaseLayout lang={lang} title={copy.meta.aboutTitle} description={copy.meta.aboutDesc}>
+  <PageHero kicker={a.kicker} title={a.title} intro={a.story[0]} />
+
+  <!-- Firm story / values -->
+  <section class="py-20 sm:py-24 bg-[var(--bg)]">
+    <div class="container-shell grid gap-12 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-5">
+        <p class="section-kicker">{a.storyTitle}</p>
+        <h2 class="font-display mt-5 text-3xl font-semibold leading-tight text-[var(--fg)] sm:text-4xl">
+          {lang === 'ar' ? 'تمثيل قانوني يرتكز على الثقة والوضوح' : 'Legal representation grounded in trust and clarity'}
+        </h2>
+        <div class="mt-8 space-y-5 text-[17px] leading-8 text-[var(--fg-muted)]">
+          {a.story.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2">
+          {a.values.map((v) => (
+            <div class="border-t-2 border-[var(--accent)]/50 pt-5">
+              <p class="font-semibold text-[var(--fg)]">{v.label}</p>
+              <p class="mt-2 text-sm leading-7 text-[var(--fg-muted)]">{v.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="relative">
+          <img
+            src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=80"
+            alt={lang === 'ar' ? '???? ??????' : 'Law office background'}
+            class="aspect-[4/3] w-full object-cover object-center"
+            loading="lazy"
+          />
+          <div class="absolute -bottom-6 -start-6 hidden sm:block bg-[var(--bg-elev)] border border-[var(--border)] p-6 shadow-sm max-w-xs">
+            <p class="font-display text-2xl font-semibold text-[var(--accent)]">{copy.firm.tagline}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Attorneys -->
+  <section class="py-20 sm:py-24 bg-[var(--bg-alt)] border-y border-[var(--border)]">
+    <div class="container-shell">
+      <div class="max-w-2xl">
+        <p class="section-kicker">{a.teamKicker}</p>
+        <h2 class="font-display mt-5 text-3xl font-semibold leading-tight text-[var(--fg)] sm:text-4xl lg:text-5xl">
+          {a.teamTitle}
+        </h2>
+      </div>
+
+      <div class="mt-14 space-y-10">
+        {a.attorneys.map((person, index) => (
+          <article class:list={[
+            'grid gap-0 overflow-hidden border border-[var(--border)] bg-[var(--bg-elev)] lg:grid-cols-12',
+          ]}>
+            <div class:list={['lg:col-span-4 relative min-h-[320px] lg:min-h-full', index % 2 === 1 && 'lg:order-2']}>
+              <img
+                src={person.photo}
+                alt={person.name}
+                class="absolute inset-0 h-full w-full object-cover object-top grayscale-[15%]"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#121826]/35 to-transparent"></div>
+            </div>
+            <div class:list={['lg:col-span-8 p-8 sm:p-10 lg:p-12', index % 2 === 1 && 'lg:order-1']}>
+              <p class="text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">{person.title}</p>
+              <h3 class="font-display mt-3 text-3xl sm:text-4xl font-semibold text-[var(--fg)]">{person.name}</h3>
+              <p class="mt-2 text-[15px] font-medium text-[var(--fg-muted)]">{a.labels.focus}: <span class="text-[var(--fg)]">{person.focus}</span></p>
+              <div class="mt-6 h-px w-16 bg-[var(--accent)]/50"></div>
+              <p class="mt-6 text-[16px] leading-8 text-[var(--fg-muted)] max-w-3xl">{person.bio}</p>
+              <dl class="mt-8 grid gap-6 sm:grid-cols-2 border-t border-[var(--border)] pt-6">
+                <div>
+                  <dt class="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{a.labels.education}</dt>
+                  <dd class="mt-2 text-sm leading-7 text-[var(--fg-muted)]">{person.education}</dd>
+                </div>
+                <div>
+                  <dt class="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{a.labels.admissions}</dt>
+                  <dd class="mt-2 text-sm leading-7 text-[var(--fg-muted)]">{person.admissions}</dd>
+                </div>
+                <div class="sm:col-span-2">
+                  <dt class="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">{a.labels.recognition}</dt>
+                  <dd class="mt-2 text-sm leading-7 text-[var(--fg-muted)]">{person.recognition}</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner lang={lang} headline={cta.headline} subtext={cta.subtext} button={cta.button} />
+</BaseLayout>

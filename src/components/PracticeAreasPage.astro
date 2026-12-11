@@ -1,0 +1,78 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import CtaBanner from './CtaBanner.astro';
+import Icon from './Icon.astro';
+import { t, localePath, type Lang } from '../i18n/content';
+import { home } from '../i18n/pages';
+import { practices } from '../i18n/pages2';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = t(lang);
+const p = practices[lang];
+const cta = home[lang].cta;
+---
+<BaseLayout lang={lang} title={copy.meta.practiceTitle} description={copy.meta.practiceDesc}>
+  <PageHero kicker={p.kicker} title={p.title} intro={p.intro} />
+
+  <section class="py-20 sm:py-24 bg-[var(--bg)]">
+    <div class="container-shell">
+      <div class="space-y-8">
+        {p.items.map((item, index) => (
+          <article id={item.id} class="scroll-mt-28 grid gap-0 border border-[var(--border)] bg-[var(--bg-elev)] lg:grid-cols-12 overflow-hidden">
+            <div class:list={[
+              'lg:col-span-4 p-8 sm:p-10 flex flex-col justify-between',
+              index % 2 === 0 ? 'bg-[#161d2b] text-white' : 'bg-[var(--bg-alt)]',
+            ]}>
+              <div>
+                <div class:list={[
+                  'inline-flex h-14 w-14 items-center justify-center border',
+                  index % 2 === 0 ? 'border-[#d6ad74]/40 text-[#d6ad74] bg-white/[0.03]' : 'border-[var(--accent)]/30 text-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_8%,transparent)]',
+                ]}>
+                  <Icon name={item.icon as any} class="h-7 w-7" />
+                </div>
+                <p class:list={['mt-8 text-[12px] font-bold uppercase tracking-[0.2em]', index % 2 === 0 ? 'text-[#d6ad74]' : 'text-[var(--accent)]']}>
+                  {String(index + 1).padStart(2, '0')} / {String(p.items.length).padStart(2, '0')}
+                </p>
+                <h2 class:list={['font-display mt-4 text-3xl sm:text-4xl font-semibold leading-tight', index % 2 === 0 ? 'text-white' : 'text-[var(--fg)]']}>
+                  {item.title}
+                </h2>
+              </div>
+              <p class:list={['mt-8 text-[15px] leading-7', index % 2 === 0 ? 'text-[#cfd7e4]' : 'text-[var(--fg-muted)]']}>
+                {item.lead}
+              </p>
+            </div>
+            <div class="lg:col-span-8 p-8 sm:p-10 lg:p-12">
+              <p class="text-[12px] font-bold uppercase tracking-[0.18em] text-[var(--fg-muted)]">
+                {lang === 'ar' ? 'كيف أساعدك' : 'How I can help'}
+              </p>
+              <ul class="mt-6 grid gap-5 sm:grid-cols-2">
+                {item.points.map((point) => (
+                  <li class="flex gap-4">
+                    <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-[var(--accent)]">
+                      <Icon name="check" class="h-3.5 w-3.5" />
+                    </span>
+                    <span class="text-[15px] leading-7 text-[var(--fg-muted)]">{point}</span>
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-10 pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
+                <p class="text-sm text-[var(--fg-muted)]">
+                  {lang === 'ar' ? 'هل تحتاج إلى مشورة في هذا المجال؟' : 'Need counsel in this area?'}
+                </p>
+                <a href={localePath(lang, '/contact')} class="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[var(--accent)] hover:text-[var(--accent-strong)] transition-colors">
+                  {lang === 'ar' ? 'تحدث معي' : 'Speak with me'}
+                  <Icon name="arrow" class="h-4 w-4 rtl:rotate-180" />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner lang={lang} headline={cta.headline} subtext={cta.subtext} button={cta.button} />
+</BaseLayout>
+

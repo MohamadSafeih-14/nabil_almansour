@@ -1,0 +1,311 @@
+---
+import '../styles/global.css';
+import { t, dirFor, localePath, switchLangPath, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  currentPath?: string;
+}
+
+const { lang, title, description } = Astro.props;
+const copy = t(lang);
+const dir = dirFor(lang);
+const path = Astro.url.pathname;
+const enHref = new URL(switchLangPath(Astro.url, 'en'), Astro.url).toString();
+const arHref = new URL(switchLangPath(Astro.url, 'ar'), Astro.url).toString();
+const canonical = new URL(path, Astro.url).toString();
+
+const navItems = [
+  { key: 'home', label: copy.nav.home, href: localePath(lang, '/') },
+  { key: 'about', label: copy.nav.about, href: localePath(lang, '/about') },
+  { key: 'practice', label: copy.nav.practiceAreas, href: localePath(lang, '/practice-areas') },
+  { key: 'results', label: copy.nav.caseResults, href: localePath(lang, '/case-results') },
+  { key: 'faq', label: copy.nav.faq, href: localePath(lang, '/faq') },
+  { key: 'contact', label: copy.nav.contact, href: localePath(lang, '/contact') },
+];
+
+function isActive(href: string) {
+  const cleanPath = path.endsWith('/') && path !== '/' ? path.slice(0, -1) : path;
+  const cleanHref = href.endsWith('/') && href !== '/' ? href.slice(0, -1) : href;
+  return cleanPath === cleanHref;
+}
+---
+<!doctype html>
+<html lang={lang} dir={dir} class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="ar" href={arHref} />
+    <link rel="alternate" hreflang="x-default" href={enHref} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_AR' : 'en_US'} />
+    <meta name="theme-color" content="#121826" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const dark = stored ? stored === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-[var(--bg)] text-[var(--fg)] antialiased">
+    <a class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[var(--bg-elev)] focus:text-[var(--fg)] focus:px-4 focus:py-2 focus:border focus:border-[var(--border)]" href="#main">
+      {lang === 'ar' ? 'تخطي إلى المحتوى' : 'Skip to content'}
+    </a>
+
+    <header class="sticky top-0 z-50 border-b border-[var(--border)]/80 bg-[var(--bg)]/92 backdrop-blur-md">
+      <div class="hidden md:block border-b border-[var(--border)]/70 bg-[var(--bg-alt)]/70">
+        <div class="container-shell flex items-center justify-between gap-4 py-2 text-[13px] text-[var(--fg-muted)]">
+          <div class="flex items-center gap-5">
+            <span class="inline-flex items-center gap-2">
+              <svg class="h-3.5 w-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg>
+              <span>{copy.firm.address}</span>
+            </span>
+            <span class="hidden lg:inline-flex items-center gap-2">
+              <svg class="h-3.5 w-3.5 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+              <span>{copy.firm.hours}</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-5">
+            <a class="inline-flex items-center gap-2 font-semibold text-[var(--accent)] hover:text-[var(--accent-strong)] transition-colors" href={copy.firm.whatsappHref} target="_blank" rel="noopener noreferrer">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.37.02 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.95 11.95 0 0 0 5.83 1.49h.01c6.61 0 11.98-5.38 11.99-11.99 0-3.2-1.25-6.21-3.49-8.4ZM12.02 21.85h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.67.96.98-3.58-.24-.37a9.86 9.86 0 0 1-1.52-5.29c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.86-9.96 9.86Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+              <span>{copy.firm.whatsappLabel}: <span dir="ltr">{copy.firm.whatsapp}</span></span>
+            </a>
+            <a class="hover:text-[var(--accent)] transition-colors" href={copy.firm.phoneHref}>{copy.firm.phone}</a>
+            <a class="hover:text-[var(--accent)] transition-colors" href={copy.firm.emailHref}>{copy.firm.email}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container-shell flex items-center justify-between gap-4 py-4">
+        <a href={localePath(lang, '/')} class="group flex items-center gap-3 text-[var(--fg)]">
+          <div class="relative flex h-11 w-11 items-center justify-center border border-[var(--accent)]/50 bg-[var(--bg-elev)] text-[var(--accent)] transition-colors group-hover:bg-[var(--accent)] group-hover:text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M12 3v18M5 7l7-4 7 4M5 7v2c0 1.7 1.3 3 3 3s3-1.3 3-3V7M13 7v2c0 1.7 1.3 3 3 3s3-1.3 3-3V7M7 21h10" />
+            </svg>
+          </div>
+          <div class="leading-none">
+            <div class="font-display text-[1.45rem] font-semibold tracking-wide text-[var(--fg)]">{copy.firm.name}</div>
+            <div class="mt-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--fg-muted)]">{lang === 'ar' ? 'محامٍ للمحاماة والاستشارات' : 'Attorney at Law'}</div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7" aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}>
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'relative py-2 text-[13px] font-semibold tracking-[0.08em] uppercase transition-colors',
+                isActive(item.href) ? 'text-[var(--accent)]' : 'text-[var(--fg)]/82 hover:text-[var(--accent)]',
+              ]}
+            >
+              {item.label}
+              {isActive(item.href) && <span class="absolute -bottom-[1.1rem] left-0 right-0 h-[2px] bg-[var(--accent)]"></span>}
+            </a>
+          ))}
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            href={switchLangPath(Astro.url, lang === 'ar' ? 'en' : 'ar')}
+            class="inline-flex h-10 items-center justify-center border border-[var(--border)] px-3 text-[12px] font-bold tracking-[0.08em] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
+            hreflang={lang === 'ar' ? 'en' : 'ar'}
+          >
+            {copy.switchTo}
+          </a>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            class="inline-flex h-10 w-10 items-center justify-center border border-[var(--border)] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            aria-label={copy.theme.toggle}
+            aria-pressed="false"
+          >
+            <svg class="h-4.5 w-4.5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8Z"/>
+            </svg>
+            <svg class="hidden h-4.5 w-4.5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/>
+            </svg>
+          </button>
+
+          <a href={copy.firm.whatsappHref} target="_blank" rel="noopener noreferrer" class="hidden xl:inline-flex btn-primary !py-3 !px-5">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.37.02 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.95 11.95 0 0 0 5.83 1.49h.01c6.61 0 11.98-5.38 11.99-11.99 0-3.2-1.25-6.21-3.49-8.4ZM12.02 21.85h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.67.96.98-3.58-.24-.37a9.86 9.86 0 0 1-1.52-5.29c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.86-9.96 9.86Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            {copy.firm.whatsappCta}
+          </a>
+
+          <button
+            id="menu-toggle"
+            type="button"
+            class="lg:hidden inline-flex h-10 w-10 items-center justify-center border border-[var(--border)] text-[var(--fg)]"
+            aria-controls="mobile-nav"
+            aria-expanded="false"
+            aria-label={lang === 'ar' ? 'فتح القائمة' : 'Open menu'}
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="hidden lg:hidden border-t border-[var(--border)] bg-[var(--bg-elev)]">
+        <nav class="container-shell py-4 flex flex-col" aria-label={lang === 'ar' ? 'تنقل الجوال' : 'Mobile navigation'}>
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'py-3 border-b border-[var(--border)]/70 text-[14px] font-semibold tracking-[0.04em]',
+                isActive(item.href) ? 'text-[var(--accent)]' : 'text-[var(--fg)]',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a href={copy.firm.whatsappHref} target="_blank" rel="noopener noreferrer" class="mt-5 w-full btn-primary">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.37.02 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.95 11.95 0 0 0 5.83 1.49h.01c6.61 0 11.98-5.38 11.99-11.99 0-3.2-1.25-6.21-3.49-8.4ZM12.02 21.85h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.67.96.98-3.58-.24-.37a9.86 9.86 0 0 1-1.52-5.29c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.86-9.96 9.86Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            {copy.firm.whatsappCta}
+          </a>
+          <a href={localePath(lang, '/contact')} class="mt-3 w-full inline-flex items-center justify-center border border-[var(--border)] px-5 py-3 text-[0.8rem] font-bold tracking-[0.1em] uppercase text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">{copy.nav.cta}</a>
+          <div class="mt-5 flex flex-col gap-2 text-sm text-[var(--fg-muted)]">
+            <a href={copy.firm.phoneHref} class="hover:text-[var(--accent)]">{copy.firm.phone}</a>
+            <a href={copy.firm.emailHref} class="hover:text-[var(--accent)]">{copy.firm.email}</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--border)] bg-[#101722] text-[#e8ecf2]">
+      <div class="container-shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center border border-[#c79a5b]/50 text-[#d6ad74]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M12 3v18M5 7l7-4 7 4M5 7v2c0 1.7 1.3 3 3 3s3-1.3 3-3V7M13 7v2c0 1.7 1.3 3 3 3s3-1.3 3-3V7M7 21h10" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display text-2xl font-semibold tracking-wide text-white">{copy.firm.name}</div>
+              <p class="mt-1 text-sm tracking-wide text-[#d6ad74]">{copy.firm.tagline}</p>
+            </div>
+          </div>
+          <p class="mt-6 max-w-md text-[15px] leading-7 text-[#c3ccd9]">
+            {lang === 'ar'
+              ? 'تمثيل قانوني مدروس للشركات والمديرين التنفيذيين والعائلات في المسائل التي تتطلب خبرة وحُكمًا راسخًا.'
+              : 'Thoughtful legal representation for businesses, executives, and families in matters that demand experience and judgment.'}
+          </p>
+          <div class="mt-6 h-px w-20 bg-[#c79a5b]/60"></div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#d6ad74]">{lang === 'ar' ? 'التنقل' : 'Navigation'}</h3>
+          <ul class="mt-5 space-y-3 text-[15px] text-[#d4dbe6]">
+            {navItems.map((item) => (
+              <li><a class="hover:text-white transition-colors" href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4">
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-[#d6ad74]">{lang === 'ar' ? 'معلومات التواصل' : 'Contact'}</h3>
+          <ul class="mt-5 space-y-4 text-[15px] text-[#d4dbe6]">
+            <li class="flex gap-3">
+              <span class="mt-0.5 text-[#d6ad74]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.4 0 .02 5.37.02 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.18-1.62a11.95 11.95 0 0 0 5.83 1.49h.01c6.61 0 11.98-5.38 11.99-11.99 0-3.2-1.25-6.21-3.49-8.4ZM12.02 21.85h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.67.96.98-3.58-.24-.37a9.86 9.86 0 0 1-1.52-5.29c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.86-9.96 9.86Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+              </span>
+              <div>
+                <a class="hover:text-white transition-colors font-medium text-white" href={copy.firm.whatsappHref} target="_blank" rel="noopener noreferrer">{copy.firm.whatsappLabel}: <span dir="ltr">{copy.firm.whatsapp}</span></a>
+                <p class="text-xs text-[#c9b28a] mt-0.5">{copy.firm.whatsappNote}</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 text-[#d6ad74]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1A19.5 19.5 0 0 1 5.2 12.8 19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.7.7 2.5a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6.1 6.1l1.6-1.3a2 2 0 0 1 2.1-.4c.8.3 1.6.6 2.5.7A2 2 0 0 1 22 17Z"/></svg>
+              </span>
+              <a class="hover:text-white transition-colors" href={copy.firm.phoneHref}>{copy.firm.phone}</a>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 text-[#d6ad74]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+              </span>
+              <a class="hover:text-white transition-colors" href={copy.firm.emailHref}>{copy.firm.email}</a>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 text-[#d6ad74]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg>
+              </span>
+              <span>{copy.firm.address}</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 text-[#d6ad74]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span><span class="text-[#9eabbd]">{copy.firm.hoursLabel}:</span> {copy.firm.hours}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10">
+        <div class="container-shell py-6 space-y-4">
+          <p class="text-[13px] leading-6 text-[#aab4c4] max-w-5xl">
+            <span class="font-semibold text-[#d4dbe6]">{copy.footer.disclaimerLabel}</span> {copy.footer.disclaimer}
+          </p>
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[13px] text-[#9aa6b8]">
+            <p>{copy.footer.copyright}</p>
+            <div class="flex items-center gap-5">
+              <span class="hover:text-white transition-colors cursor-default">{copy.footer.privacy}</span>
+              <span class="hover:text-white transition-colors cursor-default">{copy.footer.terms}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const toggle = document.getElementById('theme-toggle');
+        const menu = document.getElementById('menu-toggle');
+        const mobile = document.getElementById('mobile-nav');
+        const setPressed = () => {
+          if (toggle) toggle.setAttribute('aria-pressed', root.classList.contains('dark') ? 'true' : 'false');
+        };
+        setPressed();
+        toggle?.addEventListener('click', () => {
+          const dark = root.classList.toggle('dark');
+          localStorage.setItem('theme', dark ? 'dark' : 'light');
+          setPressed();
+        });
+        menu?.addEventListener('click', () => {
+          const expanded = menu.getAttribute('aria-expanded') === 'true';
+          menu.setAttribute('aria-expanded', String(!expanded));
+          mobile?.classList.toggle('hidden', expanded);
+        });
+      })();
+    </script>
+  </body>
+</html>
