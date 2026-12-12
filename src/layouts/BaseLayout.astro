@@ -127,7 +127,7 @@ function isActive(href: string) {
           <a
             href={switchLangPath(Astro.url, lang === 'ar' ? 'en' : 'ar')}
             class="inline-flex h-9 sm:h-10 min-w-[2.5rem] sm:min-w-0 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--bg-elev)] px-2.5 sm:px-3 text-[11px] sm:text-[12px] font-bold tracking-[0.04em] sm:tracking-[0.08em] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-            aria-label={lang === 'ar' ? 'Switch to English' : '??????? ??? ???????'}
+            aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
             hreflang={lang === 'ar' ? 'en' : 'ar'}
           >
             <span class="sm:hidden leading-none">{lang === 'ar' ? 'EN' : 'AR'}</span>
@@ -166,7 +166,7 @@ function isActive(href: string) {
             class="lg:hidden inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border)] bg-[var(--bg-elev)] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
             aria-controls="mobile-nav"
             aria-expanded="false"
-            aria-label={lang === 'ar' ? '??? ???????' : 'Open menu'}
+            aria-label={lang === 'ar' ? 'فتح القائمة' : 'Open menu'}
           >
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16"/>
