@@ -15,23 +15,23 @@ const cta = home[lang].cta;
 <BaseLayout lang={lang} title={copy.meta.resultsTitle} description={copy.meta.resultsDesc}>
   <PageHero kicker={r.kicker} title={r.title} intro={r.intro} />
 
-  <section class="py-20 sm:py-24 bg-[var(--bg)]">
+  <section class="py-20 sm:py-24 bg-[var(--bg)] overflow-hidden">
     <div class="container-shell">
       <div class="grid gap-6 lg:grid-cols-2">
         {r.items.map((item) => (
-          <article class="group relative border border-[var(--border)] bg-[var(--bg-elev)] p-8 sm:p-10 hover:border-[var(--accent)]/35 transition-colors">
+          <article class="group relative border border-[var(--border)] bg-[var(--bg-elev)] p-6 sm:p-10 hover:border-[var(--accent)]/35 transition-colors">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <span class="inline-flex items-center border border-[var(--accent)]/25 bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">
                 {item.tag}
               </span>
               <span class="font-display text-lg text-[var(--fg-muted)]/50">H&amp;R</span>
             </div>
-            <p class="font-display mt-8 text-3xl sm:text-4xl font-semibold leading-tight text-[var(--accent)]">
+            <p class="font-display mt-6 sm:mt-8 text-2xl sm:text-4xl font-semibold leading-tight text-[var(--accent)]">
               {item.value}
             </p>
             <h2 class="font-display mt-3 text-2xl font-semibold text-[var(--fg)]">{item.title}</h2>
             <p class="mt-5 text-[16px] leading-8 text-[var(--fg-muted)]">{item.summary}</p>
-            <div class="absolute top-0 start-0 h-full w-[3px] bg-[var(--accent)] scale-y-0 origin-top transition-transform duration-300 group-hover:scale-y-100"></div>
+            <div class="absolute top-0 start-0 h-full w-[3px] bg-[var(--accent)] scale-y-100 sm:scale-y-0 origin-top transition-transform duration-300 sm:group-hover:scale-y-100"></div>
           </article>
         ))}
       </div>

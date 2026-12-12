@@ -16,13 +16,13 @@ const cta = home[lang].cta;
 <BaseLayout lang={lang} title={copy.meta.practiceTitle} description={copy.meta.practiceDesc}>
   <PageHero kicker={p.kicker} title={p.title} intro={p.intro} />
 
-  <section class="py-20 sm:py-24 bg-[var(--bg)]">
+  <section class="py-20 sm:py-24 bg-[var(--bg)] overflow-hidden">
     <div class="container-shell">
       <div class="space-y-8">
         {p.items.map((item, index) => (
           <article id={item.id} class="scroll-mt-28 grid gap-0 border border-[var(--border)] bg-[var(--bg-elev)] lg:grid-cols-12 overflow-hidden">
             <div class:list={[
-              'lg:col-span-4 p-8 sm:p-10 flex flex-col justify-between',
+              'lg:col-span-4 p-6 sm:p-10 flex flex-col justify-between',
               index % 2 === 0 ? 'bg-[#161d2b] text-white' : 'bg-[var(--bg-alt)]',
             ]}>
               <div>
@@ -43,7 +43,7 @@ const cta = home[lang].cta;
                 {item.lead}
               </p>
             </div>
-            <div class="lg:col-span-8 p-8 sm:p-10 lg:p-12">
+            <div class="lg:col-span-8 p-6 sm:p-10 lg:p-12">
               <p class="text-[12px] font-bold uppercase tracking-[0.18em] text-[var(--fg-muted)]">
                 {lang === 'ar' ? 'كيف أساعدك' : 'How I can help'}
               </p>

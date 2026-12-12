@@ -22,11 +22,11 @@ const { kicker, title, intro, compact = false } = Astro.props;
   <div class:list={["container-shell relative", compact ? "py-16 sm:py-20" : "py-20 sm:py-28"]}>
     <div class="max-w-3xl">
       <p class="section-kicker !text-[#d6ad74] before:!bg-[#d6ad74] reveal">{kicker}</p>
-      <h1 class="font-display mt-5 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl reveal reveal-delay-1">
+      <h1 class="font-display mt-5 text-[2rem] font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl reveal reveal-delay-1">
         {title}
       </h1>
       {intro && (
-        <p class="mt-6 max-w-2xl text-lg leading-8 text-[#d4dbe6] reveal reveal-delay-2">
+        <p class="mt-5 sm:mt-6 max-w-2xl text-base sm:text-lg leading-7 sm:leading-8 text-[#d4dbe6] reveal reveal-delay-2">
           {intro}
         </p>
       )}

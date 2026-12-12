@@ -50,6 +50,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -57,6 +58,19 @@ body {
   background: var(--bg);
   color: var(--fg);
   overflow-x: hidden;
+  width: 100%;
+}
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+a, p, li, dd, dt, span, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 html[lang="ar"] body {
@@ -74,6 +88,10 @@ html[lang="ar"] .font-display {
 .container-shell {
   width: min(100% - 2rem, 1240px);
   margin-inline: auto;
+}
+
+.grid > * {
+  min-width: 0;
 }
 
 .section-kicker {
